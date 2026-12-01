@@ -43,6 +43,8 @@ export CINODE_ACCESS_TOKEN="{{ onepasswordRead "op://B3/B3 - Main Account/Cinode
 
 #   Srv1
 {{- if eq .chezmoi.hostname "srv1" }}
+# Homebrew (Linuxbrew)
+eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
 export PATH="$HOME/.local/bin:$PATH"
 {{- end }}
 

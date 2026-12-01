@@ -23,6 +23,12 @@ unset LANGUAGE
 # --------------------------------
 #   Device specific config
 
+# Global
+
+# Add Bun installed packages to Path for hosts that have it installed
+[[ -d "$HOME/.bun/bin" ]] && export PATH="$HOME/.bun/bin:$PATH"
+
+
 #   B3 Macbook
 
 {{- if eq .chezmoi.hostname "m1-mbp" }}
@@ -33,11 +39,7 @@ export GITHUB_MCP_PERSONAL_ACCESS_TOKEN="{{ onepasswordRead "op://Personal/GitHu
 export CONTEXT7_MCP_API_KEY="{{ onepasswordRead "op://Personal/Context7/Codex MCP API-key" }}"
 # Cinode MCP Access token
 export CINODE_ACCESS_TOKEN="{{ onepasswordRead "op://B3/B3 - Main Account/Cinode/MCP Access Token" }}"
-
-# Add Bun installed packages to Path
-export PATH="$HOME/.bun/bin:$PATH"
 {{- end }}
-
 
 #   Srv1
 {{- if eq .chezmoi.hostname "srv1" }}
